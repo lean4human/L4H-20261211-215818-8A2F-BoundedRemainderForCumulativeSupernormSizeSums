@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integer partition $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ has positive parts in nonincreasing order and size $|\\lambda|=\\sum_{i=1}^r\\lambda_i$. The empty partition has size zero.",
+      "id": "partition-size",
+      "lean_fragment": "∑ p : m.Partition,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_k$ be the $k$-th prime in increasing order, with $p_1=2$. The supernorm is $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$, with value one on the empty partition. Each repeated part contributes its own factor.",
+      "id": "prime-supernorm",
+      "lean_fragment": "1 / ((p.parts.map (fun k => Nat.nth Nat.Prime (k - 1))).prod : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, sum over all integer partitions of size at most $n$, including the empty partition.\n\n$$\\widehat C_{\\mathrm{size}}(n)=\\sum_{\\lambda:\\,|\\lambda|\\le n}\\frac{1}{\\widehat N(\\lambda)}.$$",
+      "id": "cumulative-cutoff",
+      "lean_fragment": "∑ m ∈ Finset.range (n + 1),\n        ∑ p : m.Partition,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $B\\ge 0$ such that the following bound holds for every integer $n\\ge 2$?",
+      "id": "uniform-bound",
+      "lean_fragment": "∃ B : ℝ, 0 ≤ B ∧ ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|\\widehat C_{\\mathrm{size}}(n)-e^\\gamma\\bigl(\\log n+\\log\\log n\\bigr)\\right|\\le B$$",
+      "id": "absolute-remainder",
+      "lean_fragment": "    |(∑ m ∈ Finset.range (n + 1),\n        ∑ p : m.Partition,\n          1 / ((p.parts.map (fun k => Nat.nth Nat.Prime (k - 1))).prod : ℝ)) -\n      Real.exp Real.eulerMascheroniConstant *\n        (Real.log (n : ℝ) + Real.log (Real.log (n : ℝ)))| ≤ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\gamma$ be the Euler–Mascheroni constant and $\\log$ the natural logarithm.",
+      "id": "logarithm-normalization",
+      "lean_fragment": "Real.exp Real.eulerMascheroniConstant *\n        (Real.log (n : ℝ) + Real.log (Real.log (n : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8acf58008e2bbf1a528d3cf41071f01234842857",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the conjecture as a single nonnegative real bound on the absolute error. It sums over every partition with total size at most the cutoff, including the empty partition, and counts prime factors with multiplicity.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun proposed the bounded remainder in their discussion of Figure Six and proved the leading term for the size sum. Dawsey, Just, and Schneider introduced the partition supernorm.",
+      "motivation": "The cumulative sum of reciprocal supernorms has a known first term. The conjecture asks whether adding the iterated logarithm with the same coefficient, the exponential of the Euler–Mascheroni constant leaves a remainder bounded by one constant for all integer cutoffs starting at two.",
+      "statement": "For each integer $n\\ge 2$, sum over all integer partitions of size at most $n$, including the empty partition.\n\n$$\\widehat C_{\\mathrm{size}}(n)=\\sum_{\\lambda:\\,|\\lambda|\\le n}\\frac{1}{\\widehat N(\\lambda)}.$$\n\nDoes there exist a real constant $B\\ge 0$ such that the following bound holds for every integer $n\\ge 2$?\n\n$$\\left|\\widehat C_{\\mathrm{size}}(n)-e^\\gamma\\bigl(\\log n+\\log\\log n\\bigr)\\right|\\le B$$\n\nEquivalently, the remainder is $O(1)$ as $n\\to\\infty$ through the integers. The paper gives the leading term $e^\\gamma\\log n$ and suggests the bounded remainder based on Figure Six.",
+      "title": "Bounded remainder for cumulative reciprocal supernorm sums by partition size"
+    },
+    "zh": {
+      "contribution": "Lean 命题用一个非负实常数约束绝对余项，对总大小不超过截点的所有分拆求和，包含空分拆，并按部件的重数逐个计入对应素数。",
+      "credit": "Jeffrey C. Lagarias 和 Chenyang Sun 在讨论图六的段落中提出有界余项猜想，并证明了大小累积和的首项。分拆超范数由 Dawsey、Just 和 Schneider 引入。",
+      "motivation": "按总大小累积的分拆倒数超范数和已有首项估计。原作者问在首项上加上同系数的二重自然对数后，余项能否在从二起的全部整数截点上由同一常数控制。",
+      "statement": "对每个整数 $n\\ge 2$，在所有大小至多为 $n$ 的整数分拆上求和，其中包括空分拆。\n\n$$\\widehat C_{\\mathrm{size}}(n)=\\sum_{\\lambda:\\,|\\lambda|\\le n}\\frac{1}{\\widehat N(\\lambda)}.$$\n\n是否存在实数常数 $B\\ge 0$，使下列不等式对每个整数 $n\\ge 2$ 都成立？\n\n$$\\left|\\widehat C_{\\mathrm{size}}(n)-e^\\gamma\\bigl(\\log n+\\log\\log n\\bigr)\\right|\\le B$$\n\n等价地，当整数 $n\\to\\infty$ 时，这个余项为 $O(1)$。原文给出了首项 $e^\\gamma\\log n$，并根据图六提出余项可能有界。",
+      "title": "按大小累积的分拆倒数超范数和的有界余项"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215818-8A2F-BoundedRemainderForCumulativeSupernormSizeSums",
+  "review_scope": {
+    "boundary_cases": "The outer range includes the size zero partition with weight one and the full cutoff. The finite prefix from two to any eventual threshold can be included by enlarging the real bound.",
+    "correspondence": {
+      "conclusion": "The absolute difference between the cumulative size statistic and the displayed two-term approximation is at most the constant at every admissible cutoff.",
+      "correspondence": "The natural size index and total-size range, the multiset of prime factors and the real subtraction with nested logarithm give the successive components of the frozen proposition.",
+      "definitions": "The partition index is its total size. The reciprocal weight uses the multiset product of primes indexed by positive part sizes. The cumulative statistic sums these weights over sizes from zero through the cutoff.",
+      "hypotheses": "The cutoff ranges over integers at least two so that both real logarithms have positive arguments. The proposed error bound is a single nonnegative real constant.",
+      "reviewer": "site-review-0hrnBKFCRlCqbnEy87FIgkh4c0VVaBRkhE_9UnCoML8",
+      "scope": "The claim concerns the cumulative size sum and the boundedness of its error. The exact-size limit in Conjecture Three dot Five concerns a different question. Remark Five dot Five revisits the cumulative lower bound.",
+      "source_statement": "Lagarias and Sun suggest the boundedness of the plotted difference in the last paragraph of Section Three dot Two dot Four, on printed page Nine, with Figure Six on the following page."
+    },
+    "dependencies": "The definitions depend on Mathlib partition types, prime enumeration, finite sums and multiset products, and real arithmetic with natural logarithm and the Euler–Mascheroni constant.",
+    "domains": "The formal domain is a natural cutoff starting at two, a finite set of partitions at each size through that cutoff, and a real-valued sum and error.",
+    "nonvacuity": "All integers from two on satisfy the cutoff hypothesis. The finite sum includes at least the empty partition and the logarithms are defined throughout this range.",
+    "preparer": "site-publication-8acf58008e2bbf1a528d3cf41071f01234842857",
+    "reviewer": "site-review-0hrnBKFCRlCqbnEy87FIgkh4c0VVaBRkhE_9UnCoML8",
+    "source_sha256": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6",
+    "target_digest": "71d498806ab05be8cf537fc7ea3fa90322fb211f1daeb76ce6bb9ec61f744ba1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "Section Three dot Two dot Four, final paragraph on page Nine, with Figure Five on page Nine and Figure Six on page Ten. The cumulative sum is defined in Equation Three dot Four on page Seven. See also Remark Five dot Five on page Twenty-One.",
+    "path": "README.md",
+    "prior_credit": "Lagarias and Sun obtained the leading term for the cumulative size sum and suggested boundedness of the remainder after subtracting the logarithmic and iterated-logarithmic terms. Their paper credits Dawsey, Just, and Schneider with introducing the partition supernorm.",
+    "revision": "8acf58008e2bbf1a528d3cf41071f01234842857",
+    "sha256": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6"
+  },
+  "source_digest": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6",
+  "sources": {
+    "README.md": {
+      "sha256": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∃ B : ℝ, 0 ≤ B ∧ ∀ n : ℕ, 2 ≤ n →\n    |(∑ m ∈ Finset.range (n + 1),\n        ∑ p : m.Partition,\n          1 / ((p.parts.map (fun k => Nat.nth Nat.Prime (k - 1))).prod : ℝ)) -\n      Real.exp Real.eulerMascheroniConstant *\n        (Real.log (n : ℝ) + Real.log (Real.log (n : ℝ)))| ≤ B\n",
+    "state": "preparing",
+    "target_digest": "71d498806ab05be8cf537fc7ea3fa90322fb211f1daeb76ce6bb9ec61f744ba1"
+  },
+  "target_id": "proposition"
+}

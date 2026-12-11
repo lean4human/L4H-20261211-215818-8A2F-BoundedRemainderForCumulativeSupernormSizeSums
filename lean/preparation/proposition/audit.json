@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero admits just the empty partition, whose multiset has no parts.",
+      "clause": "partition-size",
+      "conclusion": "Each admissible partition enters exactly one size class and enters that class once.",
+      "definitions": "A natural number partition consists of a multiset of positive parts whose sum is its index. Sorting gives the tuple used in the manuscript.",
+      "dependencies": "The partition type and its finite enumeration come from Mathlib.",
+      "hypotheses": "Positivity and total size are built into the partition type throughout the finite outer sum.",
+      "nonvacuity": "The size class at zero is inhabited and every positive size has a one-part partition.",
+      "quantifiers": "For each fixed size m the finite sum runs through every partition of that size.",
+      "scope_and_credit": "The descriptions of the parts and their sum are those of Lagarias and Sun in Section Two and Section Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A part of one selects the first prime. An empty multiset maps to an empty multiset, whose product is one.",
+      "clause": "prime-supernorm",
+      "conclusion": "The real numerator is one and the product of indexed primes is the entire denominator.",
+      "definitions": "One-based prime indices become zero-based indices by subtracting one. The mapped multiset product gives the integer supernorm before coercion to the reals.",
+      "dependencies": "Mathlib supplies the prime predicate, enumeration by Nat.nth, multiset product, and real coercion.",
+      "hypotheses": "Parts are positive by construction, so their prime indices have the intended zero-based conversion.",
+      "nonvacuity": "Each denominator is a product of positive primes, including the unit product for the empty partition.",
+      "quantifiers": "The map takes a prime for each individual occurrence of a part in each partition.",
+      "scope_and_credit": "The formulation follows Section Two dot Two, which credits Dawsey, Just, and Schneider with introducing the supernorm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and the full cutoff occur in the outer range, preserving the empty partition and partitions at the upper endpoint.",
+      "clause": "cumulative-cutoff",
+      "conclusion": "Every reciprocal supernorm under the size cutoff contributes once to the cumulative sum in Equation Three dot Four.",
+      "definitions": "The nested finite sums group the manuscript sum by total size and then range over the partitions at that size.",
+      "dependencies": "The finite range and the finite type of partitions at each size give the two finite summations.",
+      "hypotheses": "The cutoff is on the sum of the parts of each partition and the allowed total sizes are supplied by the finite range.",
+      "nonvacuity": "The index zero contributes the empty partition with reciprocal weight one for every admissible cutoff.",
+      "quantifiers": "The outer sum considers every natural size from zero through the cutoff inclusively.",
+      "scope_and_credit": "This is the authors’ cumulative size ensemble from Equation Three dot Four on page Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two the implication is active. Below two the finite-cutoff reformulation has no obligation.",
+      "clause": "uniform-bound",
+      "conclusion": "Every allowed cutoff must satisfy the same bound with the single witness chosen at the start.",
+      "definitions": "The witness is a real constant and the conjunction requires its nonnegativity.",
+      "dependencies": "The rewriting of eventual boundedness to these cutoffs uses the finiteness of the prefix and the finiteness of each error.",
+      "hypotheses": "The implication imposes precisely the lower cutoff of two, and natural cutoffs in this range cover the stated integers.",
+      "nonvacuity": "There are infinitely many admissible cutoffs, starting at two, and the hypothesis concerns only the cutoff.",
+      "quantifiers": "The existential quantifier for the real bound precedes the universal quantifier for the natural cutoff.",
+      "scope_and_credit": "The single uniform bound expresses the authors’ boundedness suggestion in the final paragraph on page Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtraction and both logarithms are finite at the first allowed cutoff two. A rate of convergence or a limiting constant is outside this bound.",
+      "clause": "absolute-remainder",
+      "conclusion": "The absolute value applies to the full difference and gives both sides of the error bound with the displayed less-than-or-equal direction.",
+      "definitions": "The real error subtracts the product of the exponential coefficient and the sum of the first and iterated logarithms from the cumulative statistic.",
+      "dependencies": "The expression uses the finite partition sums, real exponential and logarithm, and the Mathlib Euler–Mascheroni constant.",
+      "hypotheses": "The lower cutoff makes the inner natural logarithm positive, so the outer logarithm in the iterated term has its intended input.",
+      "nonvacuity": "The cumulative statistic and the two-term expression are defined at every allowed integer, so the difference has a real value at each one.",
+      "quantifiers": "The absolute error at every admissible n is compared with the same bound B.",
+      "scope_and_credit": "The difference plotted in Figure Six is the difference used here. Theorem Three dot Four establishes the size leading term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the inner logarithm is strictly positive, including when the iterated logarithm has negative value.",
+      "clause": "logarithm-normalization",
+      "conclusion": "The coefficient applies to the sum of the logarithm and its iterate, with the same normalization as the plotted comparison.",
+      "definitions": "Lean names the Euler–Mascheroni constant explicitly and takes the real exponential of it. Real.log is the natural real logarithm.",
+      "dependencies": "Both the named constant and the natural real exponential and logarithm are supplied by Mathlib.",
+      "hypotheses": "Casting n to the reals before applying the logarithm gives the real arguments from the paper.",
+      "nonvacuity": "Every allowed n has positive real value and positive natural logarithm, so both calls use arguments in the classical domain.",
+      "quantifiers": "Both natural logarithms are evaluated at expressions in the universally quantified cutoff, with a fixed constant gamma.",
+      "scope_and_credit": "The exponential coefficient and the logarithms are those in the Lagarias–Sun figure discussion and the leading term given before Lemma Three dot One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f64484d2cf551b4976fe876b1de4476f6d4f36fd961d5ac4b112fb5493f8a91",
+  "repository": "lean4human/L4H-20261211-215818-8A2F-BoundedRemainderForCumulativeSupernormSizeSums",
+  "reviewer_operation": "site-review-0hrnBKFCRlCqbnEy87FIgkh4c0VVaBRkhE_9UnCoML8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation Three dot Four gives the complete cumulative sum, using the definitions of partitions, size, and supernorm on printed pages Four and Five. The final paragraph on page Nine of the first arXiv version gives both terms of the comparison and suggests that its difference from the sum is bounded. The frozen proposition records exactly this difference, with a single absolute bound over the natural cutoffs from two onward. This is equivalent to eventual boundedness along the integers because the additional prefix is finite and all its errors are finite. The independent fixed-size question and the results for perimeter and largest part have their respective separate statements in the paper.",
+  "source_digest": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6",
+  "target_id": "proposition"
+}
