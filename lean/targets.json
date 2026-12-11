@@ -24,6 +24,30 @@
           "value": "余项的一致有界性确定了按大小累积的分拆倒数超范数和的第二项。"
         }
       },
+      "review": {
+        "boundary_cases": "The outer range includes the size zero partition with weight one and the full cutoff. The finite prefix from two to any eventual threshold can be included by enlarging the real bound.",
+        "correspondence": {
+          "conclusion": "The absolute difference between the cumulative size statistic and the displayed two-term approximation is at most the constant at every admissible cutoff.",
+          "correspondence": "The natural size index and total-size range, the multiset of prime factors and the real subtraction with nested logarithm give the successive components of the frozen proposition.",
+          "definitions": "The partition index is its total size. The reciprocal weight uses the multiset product of primes indexed by positive part sizes. The cumulative statistic sums these weights over sizes from zero through the cutoff.",
+          "hypotheses": "The cutoff ranges over integers at least two so that both real logarithms have positive arguments. The proposed error bound is a single nonnegative real constant.",
+          "reviewer": "site-review-0hrnBKFCRlCqbnEy87FIgkh4c0VVaBRkhE_9UnCoML8",
+          "scope": "The claim concerns the cumulative size sum and the boundedness of its error. The exact-size limit in Conjecture Three dot Five concerns a different question. Remark Five dot Five revisits the cumulative lower bound.",
+          "source_statement": "Lagarias and Sun suggest the boundedness of the plotted difference in the last paragraph of Section Three dot Two dot Four, on printed page Nine, with Figure Six on the following page."
+        },
+        "dependencies": "The definitions depend on Mathlib partition types, prime enumeration, finite sums and multiset products, and real arithmetic with natural logarithm and the Euler–Mascheroni constant.",
+        "domains": "The formal domain is a natural cutoff starting at two, a finite set of partitions at each size through that cutoff, and a real-valued sum and error.",
+        "evidence": {
+          "audit_sha256": "33a8a8e53d7f381d83f3ab6f446b33af2b730f65e01c957c5fbeea4b910473bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f64484d2cf551b4976fe876b1de4476f6d4f36fd961d5ac4b112fb5493f8a91"
+        },
+        "nonvacuity": "All integers from two on satisfy the cutoff hypothesis. The finite sum includes at least the empty partition and the logarithms are defined throughout this range.",
+        "preparer": "site-publication-8acf58008e2bbf1a528d3cf41071f01234842857",
+        "reviewer": "site-review-0hrnBKFCRlCqbnEy87FIgkh4c0VVaBRkhE_9UnCoML8",
+        "source_sha256": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6",
+        "target_digest": "71d498806ab05be8cf537fc7ea3fa90322fb211f1daeb76ce6bb9ec61f744ba1"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "8acf58008e2bbf1a528d3cf41071f01234842857",
         "sha256": "db6f750af7ff920095f52e0c046adae0b7ce80ce608878e3b06daf234e765ee6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71d498806ab05be8cf537fc7ea3fa90322fb211f1daeb76ce6bb9ec61f744ba1"
     }
   }
